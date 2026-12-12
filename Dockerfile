@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.3-apache
 
 RUN apt-get update && apt-get install -y \
     libpq-dev libzip-dev libpng-dev libonig-dev zip unzip git curl \
@@ -18,7 +18,7 @@ WORKDIR /var/www/html
 COPY . .
 
 RUN composer install --no-dev --optimize-autoloader
-RUN if [ -f package.json ]; then npm ci && npm run build; fi
+RUN if [ -f package.json ]; then npm install && npm run build; fi
 
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
