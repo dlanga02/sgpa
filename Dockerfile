@@ -23,7 +23,7 @@ RUN if [ -f package.json ]; then npm install && npm run build; fi
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-RUN printf '#!/bin/sh\\nset -e\\nphp artisan config:clear\\nphp artisan migrate --force\\nphp artisan db:seed --force\\nphp artisan config:cache\\nphp artisan route:cache\\nphp artisan view:cache\\napache2-foreground\\n' > /usr/local/bin/start.sh \
+RUN printf '#!/bin/sh\nset -e\nphp artisan config:clear\nphp artisan migrate --force\nphp artisan db:seed --force\nphp artisan config:cache\nphp artisan route:cache\nphp artisan view:cache\napache2-foreground\n' > /usr/local/bin/start.sh \
     && chmod +x /usr/local/bin/start.sh
 
 EXPOSE 80
