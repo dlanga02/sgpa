@@ -102,7 +102,7 @@
 
                 <div class="col-md-6">
                     <label for="photo" class="form-label">Fotografia do contador <span class="text-muted fw-normal">(opcional)</span></label>
-                    <input id="photo" type="file" name="photo" accept="image/*" capture="environment" class="form-control @error('photo') is-invalid @enderror">
+                    <input id="photo" type="file" name="photo" accept="image/*" class="form-control @error('photo') is-invalid @enderror">
                     @error('photo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
                 <div class="col-md-6">

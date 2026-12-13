@@ -53,7 +53,7 @@
                             <input id="executed_date" type="date" name="executed_date" max="{{ now()->toDateString() }}" value="{{ old('executed_date', now()->toDateString()) }}" class="form-control mb-2 @error('executed_date') is-invalid @enderror">
                             @error('executed_date') <div class="invalid-feedback d-block mb-1">{{ $message }}</div> @enderror
                             <label for="photo" class="form-label">Fotografia (opcional)</label>
-                            <input id="photo" type="file" name="photo" accept="image/*" capture="environment" class="form-control mb-2 @error('photo') is-invalid @enderror">
+                            <input id="photo" type="file" name="photo" accept="image/*" class="form-control mb-2 @error('photo') is-invalid @enderror">
                             @error('photo') <div class="invalid-feedback d-block mb-1">{{ $message }}</div> @enderror
                             <input name="notes" class="form-control mb-3" placeholder="Observações do fiscal" value="{{ old('notes') }}">
                             <button class="btn btn-danger" type="submit">Confirmar corte executado</button>

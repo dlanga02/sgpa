@@ -50,7 +50,7 @@
                 <x-field name="executed_date" label="Data do restabelecimento" type="date" :value="now()->toDateString()" max="{{ now()->toDateString() }}" col="col-md-4" />
                 <div class="col-md-8">
                     <label for="photo" class="form-label">Fotografia (opcional)</label>
-                    <input id="photo" type="file" name="photo" accept="image/*" capture="environment" class="form-control @error('photo') is-invalid @enderror">
+                    <input id="photo" type="file" name="photo" accept="image/*" class="form-control @error('photo') is-invalid @enderror">
                     @error('photo') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
                 <x-field name="notes" label="Observações (opcional)" col="col-12" />
