@@ -27,7 +27,7 @@
                 <x-select name="mode" label="Modalidade" :options="$modes" :value="$tariff->mode" col="col-md-8" />
                 <x-field name="fixed_fee" label="Tarifa fixa mensal (MT)" type="number" step="0.01" min="0" :value="$tariff->fixed_fee" col="col-md-4" />
                 <x-field name="service_fee" label="Taxa de serviço (MT)" type="number" step="0.01" min="0" :value="$tariff->service_fee" col="col-md-4" />
-                <div class="col-md-4"></div>
+                <x-field name="min_billable" label="Consumo mínimo facturado (m³)" type="number" step="0.001" min="0" :value="$tariff->min_billable ?? 0" col="col-md-4" hint="Quem consome menos paga como se tivesse consumido este valor. 0 = sem mínimo." />
                 <x-field name="effective_date" label="Início de vigência" type="date" :value="$tariff->effective_date?->toDateString()" col="col-md-4" />
                 <x-field name="expiry_date" label="Fim de vigência (opcional)" type="date" :value="$tariff->expiry_date?->toDateString()" col="col-md-4" />
             </div>

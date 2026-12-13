@@ -24,6 +24,7 @@
                     <div class="col-sm-6"><div class="text-muted small">Vigência</div><div>{{ \App\Support\Ui::date($tariff->effective_date) }} — {{ $tariff->expiry_date ? \App\Support\Ui::date($tariff->expiry_date) : 'sem fim' }}</div></div>
                     <div class="col-sm-6"><div class="text-muted small">Tarifa fixa mensal</div><div>{{ \App\Support\Ui::mt($tariff->fixed_fee) }}</div></div>
                     <div class="col-sm-6"><div class="text-muted small">Taxa de serviço</div><div>{{ \App\Support\Ui::mt($tariff->service_fee) }}</div></div>
+                    <div class="col-sm-6"><div class="text-muted small">Consumo mínimo facturado</div><div>{{ $tariff->min_billable > 0 ? \App\Support\Ui::m3($tariff->min_billable) : 'Sem mínimo' }}</div></div>
                 </div>
             </div>
         </div>

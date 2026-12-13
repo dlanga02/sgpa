@@ -41,6 +41,7 @@ class TariffController extends Controller
             'status'         => 'activa',
             'fixed_fee'      => 0,
             'service_fee'    => 0,
+            'min_billable'   => 0,
             'effective_date' => now(),
         ]), [['min' => 0, 'max' => '', 'price' => '']]));
     }
@@ -113,6 +114,7 @@ class TariffController extends Controller
             'mode'              => ['required', Rule::in(array_keys(Tariff::MODES))],
             'fixed_fee'         => ['required', 'numeric', 'min:0', 'max:9999999'],
             'service_fee'       => ['required', 'numeric', 'min:0', 'max:9999999'],
+            'min_billable'      => ['required', 'numeric', 'min:0', 'max:99999'],
             'effective_date'    => ['required', 'date'],
             'expiry_date'       => ['nullable', 'date', 'after_or_equal:effective_date'],
             'status'            => ['required', Rule::in(array_keys(Tariff::STATUSES))],

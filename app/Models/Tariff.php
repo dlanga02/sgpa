@@ -15,7 +15,7 @@ class Tariff extends Model
     public const STATUSES = ['activa' => 'Activa', 'inactiva' => 'Inactiva'];
 
     protected $fillable = [
-        'name', 'tariff_type', 'mode', 'fixed_fee', 'service_fee',
+        'name', 'tariff_type', 'mode', 'fixed_fee', 'service_fee', 'min_billable',
         'effective_date', 'expiry_date', 'status',
     ];
 

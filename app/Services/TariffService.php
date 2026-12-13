@@ -30,7 +30,11 @@ class TariffService
      */
     public function calculate(Tariff $tariff, float $consumption): array
     {
-        $consumption = max(0.0, $consumption);
+        // Consumo mínimo facturado: quem consome menos paga como se tivesse consumido o mínimo.
+        $recorded    = max(0.0, $consumption);
+        $minimum     = max(0.0, (float) ($tariff->min_billable ?? 0));
+        $consumption = max($recorded, $minimum);
+        $minApplied  = $consumption > $recorded;
         $rules       = $tariff->rules->sortBy('min_consumption')->values();
         $lines       = [];
         $total       = 0.0;
@@ -59,6 +63,12 @@ class TariffService
             }
         }
 
+        if ($minApplied && $lines) {
+            $fmt = fn ($v) => rtrim(rtrim(number_format((float) $v, 3, ',', ''), '0'), ',');
+
+            $lines[0]['description'] = 'Consumo mínimo (' . $fmt($minimum) . ' m³; registado ' . $fmt($recorded) . ' m³) · ' . $lines[0]['description'];
+        }
+
         $fixed   = round((float) $tariff->fixed_fee, 2);
         $service = round((float) $tariff->service_fee, 2);
 
@@ -70,6 +80,7 @@ class TariffService
         }
 
         return [
+            'billed_consumption' => $consumption,
             'consumption_value' => round($total, 2),
             'fixed_fee'         => $fixed,
             'service_fee'       => $service,
